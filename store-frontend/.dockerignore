@@ -1,0 +1,33 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+coverage/
+
+# IDE / editores
+.idea/
+.vscode/
+
+# VCS
+.git/
+.gitignore
+
+# Docker / compose
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Documentación y logs
+README*
+*.md
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# NOTA: los archivos .env* del frontend (.env.local, .env.production)
+# contienen NEXT_PUBLIC_* y BACKEND_URL que Next necesita leer en build
+# time, así que NO se ignoran.

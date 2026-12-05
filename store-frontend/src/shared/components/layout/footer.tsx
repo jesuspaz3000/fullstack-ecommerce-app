@@ -30,7 +30,7 @@ export default function Footer() {
             </Typography>
 
             <Typography variant="caption" color="text.secondary">
-                Versión 01
+                Desarrollado por Jesus Miguel Paz Llave · Versión 01
             </Typography>
         </Box>
     );

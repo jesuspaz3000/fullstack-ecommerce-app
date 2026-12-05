@@ -55,6 +55,8 @@ services:
       args:
         # NEXT_PUBLIC_* se bakean en el bundle en build time.
         NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-/api}
+        # Las rewrites de next.config.ts también se fijan en build time.
+        BACKEND_URL: ${BACKEND_URL:-http://backend:8080}
     container_name: store-frontend
     environment:
       # BACKEND_URL lo usa next.config.ts (rewrites) en runtime del server Next.

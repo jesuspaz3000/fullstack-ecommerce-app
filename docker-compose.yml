@@ -12,14 +12,14 @@ services:
       - postgres_data:/var/lib/postgresql
     networks:
       - store-network
-    restart: always
+    restart: ${RESTART_POLICY:-no}
 
   redis:
     image: redis:7-alpine
     container_name: store-redis
     networks:
       - store-network
-    restart: always
+    restart: ${RESTART_POLICY:-no}
 
   backend:
     build: ./store-backend
@@ -47,7 +47,7 @@ services:
       - redis
     networks:
       - store-network
-    restart: always
+    restart: ${RESTART_POLICY:-no}
 
   frontend:
     build:
@@ -69,12 +69,12 @@ services:
       - backend
     networks:
       - store-network
-    restart: always
+    restart: ${RESTART_POLICY:-no}
 
   nginx-proxy:
     image: 'jc21/nginx-proxy-manager:latest'
     container_name: nginx-proxy-manager
-    restart: always
+    restart: ${RESTART_POLICY:-no}
     dns:
       - 127.0.0.11
     ports:
@@ -98,7 +98,7 @@ services:
   mysql:
     image: 'mysql:8'
     container_name: nginx-proxy-mysql
-    restart: always
+    restart: ${RESTART_POLICY:-no}
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: 'npm'
